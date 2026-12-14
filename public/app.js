@@ -244,3 +244,26 @@ function renderQuiz(quiz){
   }
   delete quiz.dataset.quiz
 }
+
+// Fictional XP status messages. No device or network information is read.
+const notice=$('#notice')
+let trayButton
+function hideNotice(){
+  notice.hidden=true
+  trayButton?.setAttribute('aria-expanded','false')
+  trayButton=null
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('#tray button')
+  const same=button===trayButton
+  hideNotice()
+  if(!button||same) return
+  trayButton=button
+  button.setAttribute('aria-expanded','true')
+  notice.querySelector('strong').replaceChildren(button.querySelector('svg').cloneNode(true),button.title)
+  notice.querySelector('p').textContent=button.dataset.status
+  notice.style.setProperty('--tip',($('#tray').offsetWidth-button.offsetLeft-button.offsetWidth/2-5)+'px')
+  notice.hidden=false
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape') hideNotice()})
+window.addEventListener('resize',hideNotice)
