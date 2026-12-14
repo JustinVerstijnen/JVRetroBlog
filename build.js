@@ -27,6 +27,18 @@ await mkdir('cache',{recursive:true})
 await rm('dist',{recursive:true,force:true})
 await cp('public','dist',{recursive:true})
 await mkdir('dist/posts')
+// Use the last known list if the About page is temporarily unavailable.
+try {
+  const about=await page('/about/')
+  const profiles=about('.about-social-grid a').toArray().map(el=>{
+    const a=about(el)
+    const url=new URL(a.attr('href'),origin)
+    const badge=a.find('.about-tile-icon').remove().text().trim()
+    return {name:a.text().trim(),href:url.href,badge}
+  }).filter(p=>p.name&&p.href.startsWith('https://'))
+  if(!profiles.length) throw Error('No profiles found')
+  await writeFile('dist/profiles.json',JSON.stringify(profiles,null,2))
+}catch(e){console.warn('Using bundled profiles:',e.message)}
 let next='/blog/'
 const seen=new Set()
 while(next){
@@ -38,6 +50,7 @@ while(next){
   for(const card of cards){
     const c=$(card), a=c.find('.jv-blog-card__stretched-link')
     const path=new URL(a.attr('href'),origin).pathname
+    if(path==='/getting-started/') continue
     const id=path.replace(/^\/|\/$/g,'').replaceAll('/','~')
     if(!/^[a-z0-9._~-]+$/i.test(id)||!a.text()||links.has(path)) throw Error('Invalid or duplicate article '+path)
     links.set(path,id)

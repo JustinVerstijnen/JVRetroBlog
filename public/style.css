@@ -6,8 +6,19 @@ button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 a{color:#0645ab;text-decoration:none}
 a:hover{text-decoration:underline}
-#desktop{position:absolute;top:20px;left:8px;color:white;text-shadow:1px 1px 2px #000}
-#desktop svg{display:block;width:46px;height:46px;margin:0 auto 5px}
+#shortcuts{position:absolute;top:16px;left:4px;width:86px;display:grid;gap:12px}
+#shortcuts>*{position:relative;padding:4px 0;color:white;text-shadow:1px 1px 2px #000,0 1px 4px #123;text-align:center;font-size:12px}
+#shortcuts>*:hover{background:#154ca571;outline:1px dotted white;text-decoration:none}
+#shortcuts a:before{content:'↗';position:absolute;left:20px;top:35px;background:white;color:#193eb0;font:bold 14px/14px Arial;text-shadow:none;border:1px solid #516391;z-index:1}
+#rover{position:absolute;left:3px;bottom:40px;padding:0;width:88px}
+#rover img{width:100%;display:block;filter:drop-shadow(1px 3px 2px #18330566)}
+#rover:hover img{filter:drop-shadow(0 0 4px white)}
+#profiles span{width:20px;text-align:center;color:white;background:#2360a4;border-radius:3px;font:bold 10px/17px Arial;box-shadow:inset 1px 1px 2px #fff8}
+#profiles a:nth-child(2) span{background:#f7c824}
+#profiles a:nth-child(5) span{background:#232838}
+#profiles a:nth-child(n+7) span{background:#d74610}
+#profiles a:nth-child(10) span{background:#d91515}
+#shortcuts svg{display:block;width:46px;height:46px;margin:0 auto 5px}
 #window{position:absolute;inset:4vh 0 8vh;margin:auto;width:min(1110px,86%);border:3px solid #0755dc;border-top:none;box-shadow:0 6px 20px #001c5577,0 0 0 1px #0039b8;border-radius:8px 8px 0 0;background:#ece9d8;display:flex;flex-direction:column}
 #window.full{inset:0 0 33px;width:100%}
 header,nav,.address,footer,#bar,nav>*,.address span,.hero,.post,#bar button,aside a{display:flex;align-items:center}
@@ -75,7 +86,9 @@ time{margin-left:auto;background:linear-gradient(#22bcf6,#0b92e8);padding:9px 18
 #menu strong{background:#176bdb;color:white}
 #menu :is(a,button):hover{background:#316ac5;color:white}
 @media(min-width:761px){.toggle aside{display:none}}
-@media(max-width:1100px){#window{width:96%}main{padding:16px}}
+@media(min-width:761px) and (max-width:1340px){#window:not(.full){left:94px;right:12px;width:auto}}
+@media(max-width:1100px){main{padding:16px}}
+@media(max-height:420px){#rover{left:100px}}
 @media(max-width:760px){
 #window{inset:0 0 33px;width:100%}
 aside{display:none;position:absolute;inset:0 auto 0 0;z-index:1}

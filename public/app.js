@@ -19,7 +19,7 @@ $('#start').onclick=()=>menu.hidden=!menu.hidden
 document.addEventListener('click',e=>{if(!e.target.closest('#start')) menu.hidden=true})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;win.classList.remove('toggle')}})
 $('#menu a').onclick=()=>show()
-$('#startSearch').onclick=$('#find').onclick=()=>{
+$('#rover').onclick=$('#startSearch').onclick=$('#find').onclick=()=>{
   show()
   win.classList.toggle('toggle',matchMedia('(max-width:760px)').matches)
   input.focus()
@@ -81,6 +81,17 @@ function fail(e){
   console.error(e)
   main.innerHTML='<p>Unable to load this page. <a href="https://justinverstijnen.nl/blog/">Visit the original blog</a></p>'
 }
+get('profiles.json').then(r=>r.json()).then(profiles=>{
+  for(const {name,href,badge} of profiles){
+    const link=document.createElement('a'), mark=document.createElement('span')
+    mark.textContent=badge
+    link.href=href
+    link.target='_blank'
+    link.rel='noopener'
+    link.append(mark,name)
+    $('#profiles').append(link)
+  }
+}).catch(console.error)
 get('index.json').then(r=>r.json()).then(data=>{
   posts=data
   window.onhashchange=()=>render().catch(fail)
