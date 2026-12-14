@@ -46,6 +46,12 @@ async function render(){
   const [route,anchor]=location.hash.slice(1).split('#')
   const [mode,key='',num]=route.split('/')
   const value=decodeURIComponent(key)
+  if(mode==='post'&&main.dataset.route===route&&main.querySelector('article')){
+    if(anchor) document.getElementById(decodeURIComponent(anchor))?.scrollIntoView()
+    else main.scrollTop=0
+    return
+  }
+  delete main.dataset.route
   const post=mode==='post'&&posts.find(p=>p.id===value)
   const cat=mode==='category'?value:''
   input.value=mode==='search'?value:''
@@ -53,6 +59,7 @@ async function render(){
   $('#location').textContent='My Blog  ›  '+label
   $('#go').href=location.hash||'#home'
   document.title=label+' – Justin Verstijnen'
+  trackPage(mode==='search'?'search':route||'home',mode==='search'?'Search':document.title)
   const counts=new Map()
   posts.forEach(p=>counts.set(p.category,(counts.get(p.category)||0)+1))
   $('#categories').innerHTML=[['All posts',posts.length],...[...counts].sort(([a],[b])=>a.localeCompare(b))].map(([name,n],i)=>
@@ -64,6 +71,9 @@ async function render(){
     const content=await (await get('posts/'+post.id+'.html')).text()
     if(version!==generation) return
     $('#body').innerHTML=content
+    formatArticle($('#body'))
+    main.dataset.route=route
+    articleAd($('#body'))
     if(anchor) document.getElementById(decodeURIComponent(anchor))?.scrollIntoView()
     return
   }
@@ -102,4 +112,146 @@ for(const launcher of document.querySelectorAll('[data-open]')){
 }
 for(const button of document.querySelectorAll('dialog button')){
   button.onclick=()=>button.closest('dialog').close()
+}
+
+function formatArticle(body){
+  for(const heading of body.querySelectorAll('.alert-heading')){
+    if(/^sources?\b/i.test(heading.textContent.trim())) formatSources(heading)
+  }
+  for(const quiz of body.querySelectorAll('[data-quiz]')) renderQuiz(quiz)
+  for(const table of body.querySelectorAll('table')){
+    const frame=document.createElement('div')
+    frame.className='table-frame'
+    frame.tabIndex=0
+    table.replaceWith(frame)
+    frame.append(table)
+    table.querySelectorAll('thead th').forEach(cell=>cell.scope='col')
+  }
+  for(const pre of body.querySelectorAll('pre')){
+    const box=document.createElement('div')
+    box.className='snippet'
+    const bar=document.createElement('div')
+    bar.className='snippet-bar'
+    const title=document.createElement('strong')
+    const label=pre.dataset.label||'Plain text'
+    title.textContent=label
+    const copy=document.createElement('button')
+    copy.textContent='Copy'
+    copy.title='Copy code to clipboard'
+    copy.setAttribute('aria-live','polite')
+    let reset
+    copy.onclick=async()=>{
+      clearTimeout(reset)
+      try{
+        await navigator.clipboard.writeText(pre.textContent)
+        copy.textContent='Copied!'
+      }catch{
+        const selection=window.getSelection()
+        selection.selectAllChildren(pre)
+        copy.textContent='Press Ctrl+C'
+      }
+      reset=setTimeout(()=>copy.textContent='Copy',2400)
+    }
+    bar.innerHTML=icon('doc')
+    bar.append(title,copy)
+    pre.tabIndex=0
+    pre.replaceWith(box)
+    box.append(bar,pre)
+  }
+}
+
+// Hash routes do not trigger Umami's automatic navigation handler.
+let previousPage='', pendingViews=[]
+function sendViews(){
+  if(!window.umami?.track) return
+  for(const view of pendingViews.splice(0)){
+    window.umami.track(data=>({...data,...view})).catch(()=>{})
+  }
+}
+document.querySelector('script[data-website-id]')?.addEventListener('load',sendViews)
+function trackPage(route,title){
+  const url=location.origin+location.pathname+(route==='home'?'':'#'+route)
+  if(previousPage===url) return
+  pendingViews.push({url,title,referrer:previousPage||document.referrer})
+  previousPage=url
+  sendViews()
+}
+
+function articleAd(body){
+  const ad=document.createElement('ins')
+  ad.className='adsbygoogle'
+  ad.style.cssText='display:block;text-align:center'
+  Object.assign(ad.dataset,{adLayout:'in-article',adFormat:'fluid',adClient:'ca-pub-4082816808518335',adSlot:'9865066433'})
+  body.append(ad)
+  const observer=new ResizeObserver(()=>{
+    if(!ad.isConnected || ad.clientWidth===0) return
+    observer.disconnect()
+    try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}
+    catch(e){console.warn('Ad unavailable',e)}
+  })
+  observer.observe(ad)
+  window.addEventListener('hashchange',()=>{if(!ad.isConnected) observer.disconnect()},{once:true})
+}
+
+function formatSources(heading){
+  const panel=heading.parentElement
+  panel.classList.remove('alert')
+  panel.classList.add('sources')
+  heading.innerHTML=icon('folder')+' Sources'
+  for(const p of panel.querySelectorAll('p')){
+    if(!p.querySelector('a')&&/^These sources helped me/i.test(p.textContent.trim())) p.remove()
+  }
+  for(const a of panel.querySelectorAll('a[href]')){
+    const u=new URL(a.href)
+    if(!/^https?:$/.test(u.protocol)) continue
+    const name=a.textContent.trim()
+    a.title=u.href
+    if(/^https?:\/\//i.test(name)){
+      let part=u.pathname.split('/').filter(Boolean).pop()||u.hostname
+      try{part=decodeURIComponent(part)}catch{}
+      if(/^\d+$/.test(part)) part=u.pathname
+      else part=part.replace(/(?<![0-9])[-_]+|[-_]+(?![0-9])/g,' ').replace(/^winui(\d+)$/i,'WinUI $1').replace(/^webview2$/i,'WebView2')
+      a.textContent=part.charAt(0).toUpperCase()+part.slice(1)
+    }
+    const host=document.createElement('small')
+    host.textContent=u.hostname.replace(/^www\./,'')
+    a.append(host)
+  }
+}
+
+function renderQuiz(quiz){
+  try{
+    const {intro,questions}=JSON.parse(decodeURIComponent(quiz.dataset.quiz))
+    quiz.className='quiz'
+    const note=document.createElement('p')
+    note.textContent=intro
+    quiz.append(note)
+    for(const q of questions){
+      const group=document.createElement('fieldset')
+      const title=document.createElement('legend')
+      title.textContent=q.question
+      const result=document.createElement('div')
+      result.setAttribute('role','status')
+      group.append(title)
+      for(const answer of q.answers){
+        const label=document.createElement('label')
+        const input=document.createElement('input')
+        input.type='radio'
+        input.name='answer'
+        input.onchange=()=>{
+          result.textContent=answer.message||(answer.correct?'Correct!':'Try again.')
+          result.className=answer.correct?'correct':'incorrect'
+        }
+        label.append(input,answer.text)
+        group.append(label)
+      }
+      const form=document.createElement('form')
+      group.append(result)
+      form.append(group)
+      quiz.append(form)
+    }
+  }catch{
+    quiz.textContent='Open the original article to take this quiz.'
+  }
+  delete quiz.dataset.quiz
 }

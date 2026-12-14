@@ -67,6 +67,14 @@ async function article(p){
   const end=body.find('h2').filter((_,h)=>$(h).text().trim()==='End of the page 🎉')
   end.next('p').remove()
   end.remove()
+  // Import quiz content as inert data, never as executable markup.
+  body.find('.jv-quiz').each((_,el)=>{
+    const quiz=$(el), pre=quiz.closest('pre')
+    const data=quiz.find('script.jv-quiz__data').text()
+    const out=$('<div>').attr('data-quiz',encodeURIComponent(data))
+    if(pre.length) pre.replaceWith(out)
+    else quiz.replaceWith(out)
+  })
   body.find('h1:first-child,.lead,.jv-post-meta,.article-footer-actions,.article-footer-terms,.td-page-meta__lastmod,ul.justify-content-between,.td-heading-self-link,script,style,button').remove()
   if(body.text().trim().length<30) throw Error('Empty article '+p.path)
   body.find('a[href],img[src],video[src],source[src]').each((_,el)=>{
@@ -76,9 +84,21 @@ async function article(p){
     $(el).attr(attr,id&&attr==='href'?'#post/'+id+url.hash:url.href)
     if(el.name==='img') $(el).attr('loading','lazy')
   })
+  // Preserve Docsy labels without copying Bootstrap controls or inline styling.
+  body.find('pre').each((_,el)=>{
+    const pre=$(el), card=pre.closest('.td-card')
+    const label=card.find('.card-header').first()
+    const language=pre.find('code').attr('data-lang')
+    pre.attr('data-label',label.text().trim().replaceAll('**','')||language||'Plain text')
+    if(card.find('pre').length===1) label.remove()
+  })
   const html=sanitize(body.html(),{
     allowedTags:[...sanitize.defaults.allowedTags,'img','details','summary','video','source','kbd','mark','del','figure','figcaption'],
-    allowedAttributes:{'*':['id','colspan','rowspan'],a:['href','title'],img:['src','alt','loading'],video:['controls','src'],source:['src','type'],ol:['start']},
+    allowedClasses:{
+      div:['alert','alert-heading','alert-info','alert-success','alert-warning','alert-danger'],
+      span:['k','kd','kt','kc','nb','nv','vm','c','cm','s','s1','s2','sd','sh','se','mi','mf','mh','m','nt','na','nc','nd','py']
+    },
+    allowedAttributes:{div:['data-quiz'],pre:['data-label'],'*':['id','colspan','rowspan'],a:['href','title'],img:['src','alt','loading'],video:['controls','src'],source:['src','type'],ol:['start']},
     allowedSchemes:['https','http','mailto','tel']
   })
   await writeFile('dist/posts/'+p.id+'.html',html)
