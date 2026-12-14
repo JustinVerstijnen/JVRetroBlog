@@ -32,6 +32,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # Allow GitHub to index the uploaded artifact before Pages looks it up.
+      - name: Wait for Pages artifact indexing
+        run: sleep 15
       - uses: actions/deploy-pages@v5
         id: deploy
 
