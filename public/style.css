@@ -192,9 +192,8 @@ dialog header button{background:linear-gradient(135deg,#ffc3a0,#ed542e 52%,#bb25
 .sources li+li{border-top:1px solid #dae4f6}
 .sources li:before{content:counter(source);position:absolute;left:12px;top:10px;width:22px;border:1px solid #adc5e7;background:linear-gradient(white,#e1ecff);border-radius:3px;color:#365785;text-align:center;font-size:12px}
 .sources li:hover{background:#e5efff}
-.sources a{text-decoration:none}
+.sources a{text-decoration:none;overflow-wrap:anywhere}
 .sources a:hover{text-decoration:underline}
-.sources small{color:#526584;font-size:12px;display:block;margin:1px 0 0}
 .sources>p{margin:9px 13px}
 .quiz form{display:block}
 .quiz fieldset{min-width:0;background:#f8f8f1;border:1px solid #aeb9ca;margin:16px 0;padding:12px;font:14px/1.55 Tahoma,Arial,sans-serif}

@@ -204,18 +204,7 @@ function formatSources(heading){
   for(const a of panel.querySelectorAll('a[href]')){
     const u=new URL(a.href)
     if(!/^https?:$/.test(u.protocol)) continue
-    const name=a.textContent.trim()
-    a.title=u.href
-    if(/^https?:\/\//i.test(name)){
-      let part=u.pathname.split('/').filter(Boolean).pop()||u.hostname
-      try{part=decodeURIComponent(part)}catch{}
-      if(/^\d+$/.test(part)) part=u.pathname
-      else part=part.replace(/(?<![0-9])[-_]+|[-_]+(?![0-9])/g,' ').replace(/^winui(\d+)$/i,'WinUI $1').replace(/^webview2$/i,'WebView2')
-      a.textContent=part.charAt(0).toUpperCase()+part.slice(1)
-    }
-    const host=document.createElement('small')
-    host.textContent=u.hostname.replace(/^www\./,'')
-    a.append(host)
+    a.textContent=u.href
   }
 }
 
