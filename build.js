@@ -51,6 +51,9 @@ if(posts.length<190) throw Error('Unexpectedly short archive')
 await writeFile('dist/index.json',JSON.stringify(posts))
 async function article(p){
   const $=await page(p.path), body=$('main .td-content').first()
+  const end=body.find('h2').filter((_,h)=>$(h).text().trim()==='End of the page 🎉')
+  end.next('p').remove()
+  end.remove()
   body.find('h1:first-child,.lead,.jv-post-meta,.article-footer-actions,.article-footer-terms,.td-page-meta__lastmod,ul.justify-content-between,.td-heading-self-link,script,style,button').remove()
   if(body.text().trim().length<30) throw Error('Empty article '+p.path)
   body.find('a[href],img[src],video[src],source[src]').each((_,el)=>{
@@ -70,3 +73,4 @@ async function article(p){
 const queue=[...posts]
 await Promise.all(Array.from({length:5},async()=>{while(queue.length) await article(queue.shift())}))
 console.log('Archive complete')
+
