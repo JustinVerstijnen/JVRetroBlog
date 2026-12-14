@@ -97,3 +97,9 @@ get('index.json').then(r=>r.json()).then(data=>{
   window.onhashchange=()=>render().catch(fail)
   return render()
 }).catch(fail)
+for(const launcher of document.querySelectorAll('[data-open]')){
+  launcher.onclick=()=>document.getElementById(launcher.dataset.open).showModal()
+}
+for(const button of document.querySelectorAll('dialog button')){
+  button.onclick=()=>button.closest('dialog').close()
+}
