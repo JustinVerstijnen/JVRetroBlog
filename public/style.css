@@ -1,0 +1,94 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:13px Tahoma,Arial,sans-serif;color:#111;overflow:hidden;background:#3186dc url(hills.svg) center/cover fixed}
+svg{width:18px;height:18px;vertical-align:middle;flex:none;filter:drop-shadow(1px 1px 1px #0003)}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+a{color:#0645ab;text-decoration:none}
+a:hover{text-decoration:underline}
+#desktop{position:absolute;top:20px;left:8px;color:white;text-shadow:1px 1px 2px #000}
+#desktop svg{display:block;width:46px;height:46px;margin:0 auto 5px}
+#window{position:absolute;inset:4vh 0 8vh;margin:auto;width:min(1110px,86%);border:3px solid #0755dc;border-top:none;box-shadow:0 6px 20px #001c5577,0 0 0 1px #0039b8;border-radius:8px 8px 0 0;background:#ece9d8;display:flex;flex-direction:column}
+#window.full{inset:0 0 33px;width:100%}
+header,nav,.address,footer,#bar,nav>*,.address span,.hero,.post,#bar button,aside a{display:flex;align-items:center}
+header{margin:0 -3px;height:31px;flex:none;padding:0 4px 0 7px;background:linear-gradient(#69a9ff,#0763f6 13%,#0052dc 50%,#0866ef 86%,#003cbb);color:white;border-radius:8px 8px 0 0;gap:3px;text-shadow:1px 1px #002683}
+header strong{flex:1;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{width:22px;height:22px;padding:0;border-radius:4px;border:1px solid white;box-shadow:0 0 1px #00198a;font:bold 20px/17px Arial;background:linear-gradient(135deg,#a4caff,#3577f9 52%,#124bd7)}
+#close{background:linear-gradient(135deg,#ffc3a0,#ed542e 52%,#bb2508)}
+header button:hover,#bar button:hover{filter:brightness(1.13)}
+nav{padding:3px 6px;border-bottom:1px solid #c5c2b5;gap:3px;background:linear-gradient(100deg,#f8f7f0,#ebe9d8)}
+nav>*{gap:6px;color:black;padding:4px 7px;border:1px solid transparent;height:35px}
+nav>*:hover{border-color:#b6b4a9;box-shadow:inset 1px 1px white;text-decoration:none;background:#fff4}
+nav svg{width:26px;height:26px}
+nav b{border-radius:50%;background:radial-gradient(at 35% 20%,#b5ef89,#54b22f 48%,#218323 77%);border:1px solid #388433;display:grid;place-items:center;color:white;font:18px/23px Arial;width:25px;height:25px}
+#back b{transform:scaleX(-1)}
+.modern{margin-left:auto;color:#18448a}
+.address{gap:7px;padding:3px 8px;border-top:1px solid white;color:#555;font-size:12px}
+.address span{flex:1;min-width:0;background:white;gap:5px;border:1px solid #829dbb;padding:1px 4px;height:23px}
+.address a{color:black;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane{display:flex;min-height:0;flex:1;border:2px inset white;background:white;position:relative}
+aside{background:linear-gradient(#7ca5eb,#6376d6);width:245px;flex:none;padding:14px;overflow:auto;font-size:12px}
+aside section{margin-bottom:14px}
+aside h3{margin:0;padding:7px 10px;color:#16469b;font-size:13px;background:linear-gradient(90deg,white,#c8dcfb);border-radius:6px 6px 0 0}
+aside section:first-child h3{background:linear-gradient(90deg,#0845b7,#3986eb);color:white}
+aside section>div{background:#dce7fe;border:1px solid white;padding:7px}
+aside a{padding:3px;gap:5px;color:#164aa1}
+aside a.active{background:#b9d1fb;color:#002f84;font-weight:bold}
+small{margin-left:auto;font-size:11px;color:#46639a}
+form{display:flex;gap:4px}
+input{width:0;flex:1;border:1px solid #7f9db9;padding:5px}
+form button,.pages a{background:linear-gradient(white,#e3e1d6);border:1px solid #174578;box-shadow:inset 0 0 2px white;border-radius:3px;padding:3px 9px;color:black}
+main{flex:1;min-width:0;overflow:auto;padding:20px 30px 35px;outline:none}
+.hero{gap:15px;color:#42608f;padding:0 0 17px}
+.hero svg{width:60px;height:60px}
+h1,h2,p{margin:0}
+h1{font:bold 30px 'Trebuchet MS',Arial;color:#103e94;letter-spacing:-1px;margin-bottom:3px}
+.heading{font-size:14px;color:#15408f;padding:6px 9px;background:linear-gradient(90deg,#d5e5ff,white);border-bottom:1px solid #a2bfe8}
+.post{align-items:flex-start;gap:14px;padding:17px 5px;border-bottom:1px dotted #acbcd3}
+.post svg{width:34px;height:38px}
+.post h2{font:bold 18px 'Trebuchet MS',Arial}
+.meta{color:#58677e;font-size:12px;margin:5px 0 7px}
+.post p{line-height:1.55;color:#283547}
+.pages{text-align:center;padding:24px 0}
+.pages a{margin:0 10px}
+article{font:16px/1.65 Arial;overflow-wrap:anywhere}
+article h1{margin-top:14px}
+article h2,article h3{color:#153f8a;margin:24px 0 6px;line-height:1.25}
+article p{margin:14px 0}
+article img,video{display:block;max-width:100%;height:auto;margin:auto}
+article pre,article table{display:block;overflow:auto;background:#f1f5fd;padding:12px}
+article td,article th{padding:5px;border:1px solid #bbc9df}
+article a{text-decoration:underline}
+.lead,blockquote{background:#edf4ff;padding:12px;border-left:4px solid #4087df}
+footer{padding:2px;font-size:11px}
+footer span{border:1px inset white;flex:1;padding:2px 6px}
+footer span+span{flex:0 0 180px}
+#bar{position:fixed;bottom:0;height:33px;width:100%;background:linear-gradient(#62a1ff,#2664dd 16%,#235ad4 79%,#1741a7);color:white}
+#bar button{height:100%;gap:6px}
+#bar #start{font:bold italic 21px Arial;text-shadow:1px 2px 2px #254d19;border-radius:0 13px 13px 0;padding:0 22px 0 12px;background:linear-gradient(#91d482,#429b38 21%,#389533 76%,#206616);box-shadow:inset -3px 0 5px #254b2077,2px 0 3px #003390}
+#start svg{width:25px;height:25px}
+#bar #task{margin-left:12px;width:174px;height:26px;background:#194bb3;box-shadow:inset 1px 1px 3px #092672;border-radius:3px;font-size:12px}
+#bar #task.inactive{background:#4586ef}
+time{margin-left:auto;background:linear-gradient(#22bcf6,#0b92e8);padding:9px 18px;border-left:1px solid #0644a0}
+#menu{position:fixed;bottom:33px;left:0;background:white;border:3px solid #1656ba;width:245px;box-shadow:2px 2px 8px #0005}
+#menu>*{display:block;padding:13px;text-align:left;width:100%}
+#menu strong{background:#176bdb;color:white}
+#menu :is(a,button):hover{background:#316ac5;color:white}
+@media(min-width:761px){.toggle aside{display:none}}
+@media(max-width:1100px){#window{width:96%}main{padding:16px}}
+@media(max-width:760px){
+#window{inset:0 0 33px;width:100%}
+aside{display:none;position:absolute;inset:0 auto 0 0;z-index:1}
+.toggle aside{display:block}
+nav{gap:0;justify-content:space-between;padding:2px}
+nav>*{font-size:11px;gap:2px;padding:2px}
+nav svg{width:20px}
+.modern,#forward,.post svg,footer span+span{display:none}
+main{padding:13px}
+h1{font-size:24px}
+.hero{font-size:11px;gap:8px}
+.hero svg{width:43px;height:43px}
+.post h2{font-size:17px}
+.meta{line-height:1.5}
+#bar #task{width:140px}
+}

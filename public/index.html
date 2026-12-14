@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Justin Verstijnen • Technical Blog</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gold" x2=".4" y2="1"><stop stop-color="#fffab0"/><stop offset="1" stop-color="#ffb629"/></linearGradient>
+<linearGradient id="silver" x2=".6" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#849abc"/></linearGradient>
+<linearGradient id="blue" x2="1" y2="1"><stop stop-color="#8efaff"/><stop offset=".55" stop-color="#167cea"/><stop offset="1" stop-color="#002996"/></linearGradient>
+<symbol id="folder" viewBox="0 0 32 32"><path fill="#ffc438" stroke="#ad731b" d="M2 27V6l10-2 4 4 12-1v17Z"/><path fill="url(#gold)" stroke="#ca8b21" d="M2 28l3-16 26-3-3 16Z"/><path stroke="white" d="M4 26l2-13 24-3" fill="none"/></symbol>
+<symbol id="pc" viewBox="0 0 48 48"><g stroke="#354776" stroke-linejoin="round"><path fill="url(#silver)" d="M3 32l14-6 28 4v9l-15 6-27-4Z"/><path fill="#7386a6" d="M30 45v-8l15-7v9Z"/><path fill="url(#silver)" d="M5 7l12-5 25 3-1 22-11 7-25-4Z"/><path fill="#8296b4" d="M30 34V11l12-6-1 22Z"/><path fill="url(#blue)" stroke-width="2" d="M8 11l19 2v17L8 27Z"/><path d="M6 36l12 2" stroke-width="2"/></g><circle cx="25" cy="40" r="1.5" fill="#61f635"/></symbol>
+<symbol id="doc" viewBox="0 0 36 40"><path fill="url(#silver)" stroke="#4a6794" d="M4 2h19l9 9v27H4Z"/><path fill="white" d="M5 3h17v9h8v23H5Z"/><path fill="#8bbaf0" stroke="#5174a2" d="M23 3v8h8Z"/><path stroke="#6882a5" stroke-width="1.6" d="M9 10h10M9 16h16M9 21h16M9 26h16M9 31h11"/></symbol>
+<symbol id="search" viewBox="0 0 32 32"><path d="M14 18L4 29" stroke="#734119" stroke-width="6"/><path d="M14 17L3 28" stroke="#ffb12b" stroke-width="3"/><circle cx="20" cy="12" r="9" stroke="#34466c" stroke-width="3" fill="url(#blue)"/><path d="M14 12q1-6 7-6" fill="none" stroke="white" stroke-width="2"/></symbol>
+<symbol id="flag" viewBox="0 0 32 32"><path fill="#ff5825" d="M5 5Q11 2 17 5l-3 11q-5-3-12 0Z"/><path fill="#81d52a" d="M18 5q7 3 13 0l-3 11q-6 3-13 0Z"/><path fill="#16a8ff" d="M2 17q6-3 12 0L11 28q-6-3-11 0Z"/><path fill="#ffd52a" d="M15 17q7 3 13 0l-3 11q-6 3-13 0Z"/></symbol>
+</defs></svg>
+<button id="desktop"><svg><use href="#pc"/></svg>My Blog</button>
+<section id="window">
+<header><svg><use href="#folder"/></svg><strong>Technical Blog – Justin Verstijnen</strong><button id="min" title="Minimize">_</button><button id="max" title="Maximize or restore">□</button><button id="close" title="Close">×</button></header>
+<nav><button id="back"><b>➜</b> Back</button><button id="forward" title="Forward"><b>➜</b></button><a href="#home" title="All posts"><svg><use href="#folder"/></svg>Home</a><button id="find"><svg><use href="#search"/></svg>Search</button><button id="folders"><svg><use href="#folder"/></svg>Folders</button><a class="modern" href="https://justinverstijnen.nl/blog/">Modern site ↗</a></nav>
+<div class="address">Address <span><svg><use href="#folder"/></svg><a id="location" href="#home"></a></span><a id="go" href="#home">➜ Go</a></div>
+<div class="pane"><aside>
+<section><h3>Search the blog</h3><div><form><input type="search" placeholder="Search posts…" aria-label="Search posts"><button>Go</button></form></div></section>
+<section><h3>Categories</h3><div id="categories"></div></section>
+<section><h3>Other Places</h3><div><a href="https://justinverstijnen.nl/">JustinVerstijnen.nl</a><a href="https://github.com/JustinVerstijnen">GitHub</a></div></section>
+</aside><main tabindex="-1">Loading articles…</main></div>
+<footer><span id="status">Connecting…</span><span>Justin Verstijnen</span></footer>
+</section>
+<div id="menu" hidden><strong>Justin Verstijnen</strong><a href="#home">My Blog</a><button id="startSearch">Search</button><a href="https://justinverstijnen.nl/">Modern website ↗</a></div>
+<div id="bar"><button id="start"><svg><use href="#flag"/></svg>start</button><button id="task"><svg><use href="#folder"/></svg>Technical Blog</button><time></time></div>
+</body></html>
