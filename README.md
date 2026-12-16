@@ -2,7 +2,7 @@
 
 [Open the retro blog](https://retro.justinverstijnen.nl/) · [Original blog](https://justinverstijnen.nl/blog/)
 
-A standalone Windows XP–inspired reader for Justin Verstijnen’s technical blog. The original Hugo repository is unchanged.
+A standalone funny Windows XP–inspired reader for Justin Verstijnen’s technical blog.
 
 ## Publishing
 
